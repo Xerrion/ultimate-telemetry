@@ -1,0 +1,117 @@
+:root {
+  /* Surface & ink */
+  --bg: #0b0d10;
+  --surface: #0f1219;
+  --surface-elev: #141822;
+  --border: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --text: #e6e8eb;
+  --text-dim: #a6adb6;
+  --text-mute: #6b7280;
+
+  /* Legacy aliases (kept so untouched call sites keep working) */
+  --bg-0: var(--bg);
+  --bg-1: #11151a;
+  --bg-2: #1a2128;
+  --fg-0: var(--text);
+  --fg-1: var(--text-dim);
+  --fg-2: var(--text-mute);
+
+  /* Brand & semantic */
+  --accent: #ff7a18;
+  --accent-dim: #b85510;
+  --accent-glow: rgba(255, 122, 24, 0.7);
+  --accent-glow-soft: rgba(255, 122, 24, 0.35);
+  --good: #4ade80;
+  --warn: #ffb547;
+  --bad: #ff3b2e;
+  --info: #3ea0ff;
+  --cool: #38bdf8;
+  --purple: #c084fc;
+
+  /* Urgency backdrop tints */
+  --urgency-soon: rgba(255, 181, 71, 0.04);
+  --urgency-ready: rgba(62, 160, 255, 0.10);
+  --urgency-urgent: rgba(62, 160, 255, 0.15);
+
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Card chrome */
+  --card-radius: 12px;
+  --card-pad-y: var(--space-3);
+  --card-pad-x: var(--space-4);
+  --card-bg:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0) 55%),
+    var(--surface);
+
+  /* Typography */
+  --font-body: 'Space Grotesk', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --text-caption: 0.625rem;   /* 10px - uppercase labels */
+  --text-xs: 0.75rem;         /* 12px - sub readouts */
+  --text-sm: 0.875rem;        /* 14px - secondary text */
+  --text-base: 1rem;          /* 16px - body */
+  --text-lg: 1.25rem;         /* 20px - card primary metric */
+  --text-xl: 1.75rem;         /* 28px - RadialGauge value */
+  --text-hero: 6.5rem;        /* gear glyph */
+
+  --tracking-caption: 0.18em;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 80ms;
+  --dur-med: 200ms;
+  --dur-slow: 400ms;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  /* Stops digit width shimmer across the whole UI - every readout inherits this. */
+  font-variant-numeric: tabular-nums;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Uniform card chrome - every dashboard widget that wants the "card" look
+   composes this class OR replicates the same three rules via tokens. */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  padding: var(--card-pad-y) var(--card-pad-x);
+}
+
+/* Uniform caption label - "THROTTLE", "FUEL", "BEST", etc. */
+.caption {
+  font-family: var(--font-display);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-caption);
+  text-transform: uppercase;
+  color: var(--text-mute);
+  line-height: 1;
+}
+
+

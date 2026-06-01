@@ -1,0 +1,25 @@
+[package]
+name = "telemetry-replay"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+telemetry-core = { path = "../telemetry-core" }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+async-stream = { workspace = true }
+async-trait = { workspace = true }
+futures-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+# `chrono` is used only to parse the ISO-8601 `recordedAt` strings into
+# millis for replay pacing. Default features are fine; only this crate
+# depends on it, so no workspace-wide bloat.
+chrono = "0.4"
+
+[dev-dependencies]
+futures = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["test-util", "io-util", "macros", "rt-multi-thread", "time", "fs"] }

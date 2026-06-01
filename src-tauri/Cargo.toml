@@ -1,0 +1,36 @@
+[package]
+name = "ultimate-telemetry-app"
+version = "0.1.0"
+edition = "2021"
+default-run = "ultimate-telemetry"
+
+[[bin]]
+name = "ultimate-telemetry"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-global-shortcut = "2"
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+async-trait = { workspace = true }
+futures = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+tokio-util = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+telemetry-core = { path = "../crates/telemetry-core" }
+telemetry-sim = { path = "../crates/telemetry-sim" }
+telemetry-f1-25 = { path = "../crates/telemetry-f1-25" }
+telemetry-fh6 = { path = "../crates/telemetry-fh6" }
+telemetry-replay = { path = "../crates/telemetry-replay" }
+
+[dev-dependencies]
+tokio-stream = { workspace = true }
+async-trait = { workspace = true }
+tempfile = { workspace = true }

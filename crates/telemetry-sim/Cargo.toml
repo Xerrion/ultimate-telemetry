@@ -1,0 +1,16 @@
+[package]
+name = "telemetry-sim"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+telemetry-core = { path = "../telemetry-core" }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+async-stream = { workspace = true }
+async-trait = { workspace = true }
+futures-core = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+futures = { workspace = true }
