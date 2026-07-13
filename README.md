@@ -103,7 +103,9 @@ The `FrameSink` trait decouples the pump from the Tauri runtime: production uses
    cargo tauri dev
    ```
 
-   This auto-runs the Vite dev server (`bun run --cwd ../web dev` per `tauri.conf.json`) and launches the Tauri WebView app pointed at `http://localhost:5173`. Frontend hot reload works normally.
+   This auto-runs the Vite dev server (`bun run --cwd ../web dev` per `tauri.conf.json`) and launches the Tauri WebView app pointed at `http://localhost:1420`. Frontend hot reload works normally.
+
+   You can also run the Rust app directly from `src-tauri` with `cargo run`; debug builds start Vite automatically if nothing is already listening on port 1420.
 
 The app starts with the last-used adapter (defaulting to the synthetic simulator on first launch). Switch adapters via the settings panel (gear icon in the top bar).
 
